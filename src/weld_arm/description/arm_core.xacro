@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+    <xacro:include filename="inertial_macros.xacro"/>
+
+    <material name="white">
+        <color rgba="1 1 1 1" />
+    </material>
+
+    <material name="orange">
+        <color rgba="1 0.3 0.1 1"/>
+    </material>
+
+    <material name="blue">
+        <color rgba="0.2 0.2 1 1"/>
+    </material>
+
+    <material name="black">
+        <color rgba="0 0 0 1"/>
+    </material>
+
+    <material name="red">
+        <color rgba="1 0 0 1"/>
+    </material>
+
+
+  <!-- BASE LINK -->
+  <link name="base_link">
+    <visual>
+      <geometry><cylinder radius="0.3" length="0.05"/></geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.3" length="0.05"/></geometry>
+    </collision>
+    <xacro:inertial_cylinder mass="30" length="0.05" radius="0.1">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+  <gazebo reference="base_link"><material>Gazebo/Grey</material></gazebo>
+
+  <!-- JOINT 1 -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="5.0" velocity="2.0"/>
+  </joint>
+
+  <!-- LINK 1 -->
+  <link name="link1">
+    <visual>
+      <geometry><cylinder radius="0.04" length="0.3"/></geometry>
+      <origin xyz="0 0 0.15"/>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.04" length="0.3"/></geometry>
+      <origin xyz="0 0 0.15"/>
+    </collision>
+    <xacro:inertial_cylinder mass="0.4" length="0.3" radius="0.04">
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+  <gazebo reference="link1"><material>Gazebo/Blue</material></gazebo>
+
+  <!-- JOINT 2 -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 0.3"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="5.0" velocity="2.0"/>
+  </joint>
+
+  <!-- LINK 2 -->
+  <link name="link2">
+    <visual>
+      <geometry><cylinder radius="0.035" length="0.25"/></geometry>
+      <origin xyz="0 0 0.125"/>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.035" length="0.25"/></geometry>
+      <origin xyz="0 0 0.125"/>
+    </collision>
+    <xacro:inertial_cylinder mass="0.3" length="0.25" radius="0.035">
+      <origin xyz="0 0 0.125" rpy="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+  <gazebo reference="link2"><material>Gazebo/Green</material></gazebo>
+
+  <!-- JOINT 3 -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0 0 0.25"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="5.0" velocity="2.0"/>
+  </joint>
+
+  <!-- LINK 3 -->
+  <link name="link3">
+    <visual>
+      <geometry><cylinder radius="0.03" length="0.2"/></geometry>
+      <origin xyz="0 0 0.1"/>
+      <material name="red"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.03" length="0.2"/></geometry>
+      <origin xyz="0 0 0.1"/>
+    </collision>
+    <xacro:inertial_cylinder mass="0.25" length="0.2" radius="0.03">
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+  <gazebo reference="link3"><material>Gazebo/Red</material></gazebo>
+
+  <!-- JOINT 4 -->
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0 0 0.2"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="5.0" velocity="2.0"/>
+  </joint>
+
+  <!-- LINK 4 -->
+  <link name="link4">
+    <visual>
+      <geometry><cylinder radius="0.025" length="0.15"/></geometry>
+      <origin xyz="0 0 0.075"/>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.025" length="0.15"/></geometry>
+      <origin xyz="0 0 0.075"/>
+    </collision>
+    <xacro:inertial_cylinder mass="0.2" length="0.15" radius="0.025">
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    </xacro:inertial_cylinder>
+  </link>
+  <gazebo reference="link4"><material>Gazebo/Yellow</material></gazebo>
+
+  <!-- JOINT 5 -->
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="end_effector"/>
+    <origin xyz="0 0 0.15"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="5.0" velocity="2.0"/>
+  </joint>
+
+  <!-- END EFFECTOR -->
+  <link name="end_effector">
+    <visual>
+      <geometry><sphere radius="0.03"/></geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <geometry><sphere radius="0.03"/></geometry>
+      <origin xyz="0 0 0"/>
+    </collision>
+    <xacro:inertial_sphere mass="0.1" radius="0.03">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </xacro:inertial_sphere>
+  </link>
+  <gazebo reference="end_effector"><material>Gazebo/White</material></gazebo>
+
+</robot>
